@@ -1,0 +1,92 @@
+add_namespace = IND_hidden
+
+country_event = {
+	id = IND_hidden.1
+	title = IND_hidden.1.t
+	desc = IND_hidden.1.d
+	picture = GFX_report_event_generic_sign_treaty
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = IND_hidden.1.a }
+}
+
+country_event = {
+	id = IND_hidden.2
+	title = IND_hidden.2.t
+	desc = IND_hidden.2.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = IND_hidden.2.a }
+}
+
+country_event = {
+	id = IND_hidden.3
+	title = IND_hidden.3.t
+	desc = {
+		trigger = { has_country_flag = IND_route_democratic }
+		text = IND_hidden.3.d_democratic
+	}
+	desc = {
+		trigger = { has_country_flag = IND_route_crown }
+		text = IND_hidden.3.d_crown
+	}
+	desc = {
+		trigger = { has_country_flag = IND_route_pelley }
+		text = IND_hidden.3.d_pelley
+	}
+	desc = {
+		trigger = { has_country_flag = IND_route_communist }
+		text = IND_hidden.3.d_communist
+	}
+	picture = GFX_report_event_generic_sign_treaty
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = IND_hidden.3.a
+		trigger = { has_country_flag = IND_route_democratic }
+		hidden_effect = {
+			set_country_flag = IND_consortium_crisis_resolved
+			remove_ideas = IND_consortium_credit
+			add_ideas = IND_consortium_disclosed
+			add_political_power = -50
+			add_stability = 0.02
+		}
+	}
+
+	option = {
+		name = IND_hidden.3.b
+		trigger = { has_country_flag = IND_route_crown }
+		hidden_effect = {
+			set_country_flag = IND_consortium_crisis_resolved
+			remove_ideas = IND_consortium_credit
+			add_ideas = IND_consortium_chartered
+			add_political_power = 25
+		}
+	}
+
+	option = {
+		name = IND_hidden.3.c
+		trigger = { has_country_flag = IND_route_pelley }
+		hidden_effect = {
+			set_country_flag = IND_consortium_crisis_resolved
+			remove_ideas = IND_consortium_credit
+			add_ideas = IND_consortium_seized
+			add_political_power = 75
+			add_stability = -0.02
+		}
+	}
+
+	option = {
+		name = IND_hidden.3.d
+		trigger = { has_country_flag = IND_route_communist }
+		hidden_effect = {
+			set_country_flag = IND_consortium_crisis_resolved
+			remove_ideas = IND_consortium_credit
+			add_ideas = IND_consortium_nationalized
+			add_political_power = 50
+			add_stability = -0.02
+		}
+	}
+}

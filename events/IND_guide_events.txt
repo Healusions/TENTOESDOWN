@@ -1,0 +1,1 @@
+# Intentionally empty. Legacy guide events are not used.

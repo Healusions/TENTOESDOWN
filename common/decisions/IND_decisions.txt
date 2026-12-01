@@ -1,70 +1,516 @@
+##################################
+# McNUTT'S DEMOCRATIC CAMPAIGN
+##################################
 
-IND_the_terre_haute_question = {
-
-	IND_th_hold_the_line = {
-		icon = generic_martial_law
+IND_mcnutt_campaign = {
+	IND_dem_call_the_county_chairmen = {
+		icon = generic_civil_support
 		cost = 25
-		days_remove = 30
-		fire_only_once = no
-		visible = { has_idea = IND_martial_law_terre_haute }
-		available = { NOT = { has_country_flag = IND_th_posture_set } }
+		days_remove = 15
+		fire_only_once = yes
+		visible = { NOT = { has_country_flag = IND_dem_county_chairmen_done } }
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
 		complete_effect = {
-			set_country_flag = { flag = IND_th_posture_set value = 1 days = 29 }
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_dem_call_the_county_chairmen_tt
 		}
 		remove_effect = {
-			add_to_variable = { IND_underground = 2 }
-			clamp_variable = { var = IND_underground min = 0 max = 100 }
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_dem_county_chairmen_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_political_power = 15
 		}
+		ai_will_do = { factor = 1 }
 	}
 
-	IND_th_ease_the_curfews = {
+	IND_dem_open_the_machine_books = {
+		icon = generic_civil_support
+		cost = 35
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_democratic_stage_one
+			NOT = { has_country_flag = IND_dem_machine_books_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_dem_open_the_machine_books_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_dem_machine_books_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_dem_recruit_precinct_captains = {
+		icon = generic_civil_support
+		cost = 20
+		days_remove = 15
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_democratic_stage_one
+			NOT = { has_country_flag = IND_dem_precinct_captains_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_dem_recruit_precinct_captains_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_dem_precinct_captains_done
+			add_to_variable = { var = IND_political_control value = 10 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = democratic popularity = 0.02 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_dem_bring_willkie_to_the_table = {
+		icon = generic_civil_support
+		cost = 40
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_democratic_stage_two
+			NOT = { has_country_flag = IND_dem_willkie_table_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_dem_bring_willkie_to_the_table_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_dem_willkie_table_done
+			add_to_variable = { var = IND_political_control value = 20 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_dem_hold_the_state_convention = {
 		icon = generic_civil_support
 		cost = 50
-		days_remove = 30
-		fire_only_once = no
-		visible = { has_idea = IND_martial_law_terre_haute }
-		available = { NOT = { has_country_flag = IND_th_posture_set } }
+		days_remove = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_democratic_stage_three
+			NOT = { has_country_flag = IND_dem_state_convention_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
 		complete_effect = {
-			set_country_flag = { flag = IND_th_posture_set value = 1 days = 29 }
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_dem_hold_the_state_convention_tt
 		}
 		remove_effect = {
-			subtract_from_variable = { IND_underground = 3 }
-			clamp_variable = { var = IND_underground min = 0 max = 100 }
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_dem_state_convention_done
+			add_to_variable = { var = IND_political_control value = 25 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
 			add_stability = 0.02
-			add_popularity = {
-				ideology = communism
-				popularity = 0.01
-			}
+			add_popularity = { ideology = democratic popularity = 0.03 }
 		}
+		ai_will_do = { factor = 1 }
 	}
+}
 
-	IND_th_sweep_the_halls = {
-		icon = generic_prepare_civil_war
-		cost = 75
-		days_remove = 30
-		fire_only_once = no
-		visible = { has_idea = IND_martial_law_terre_haute }
-		available = { NOT = { has_country_flag = IND_th_posture_set } }
+##################################
+# HARRISON'S CONTINUITY CAMPAIGN
+##################################
+
+IND_crown_campaign = {
+	IND_crown_renew_the_chicago_advance = {
+		icon = generic_civil_support
+		cost = 50
+		days_remove = 20
+		fire_only_once = yes
+		visible = { NOT = { has_country_flag = IND_crown_chicago_advance_done } }
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
 		complete_effect = {
-			set_country_flag = { flag = IND_th_posture_set value = 1 days = 29 }
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_crown_renew_the_chicago_advance_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_crown_chicago_advance_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_offsite_building = { type = industrial_complex level = 1 }
 			add_stability = -0.02
 		}
-		remove_effect = {
-			random_list = {
-				80 = {
-					subtract_from_variable = { IND_underground = 5 }
-					clamp_variable = { var = IND_underground min = 0 max = 100 }
-				}
-				20 = {
-					add_to_variable = { IND_underground = 8 }
-					clamp_variable = { var = IND_underground min = 0 max = 100 }
-					add_popularity = {
-						ideology = communism
-						popularity = 0.02
-					}
-					add_stability = -0.02
-				}
-			}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_crown_assemble_the_guarantors = {
+		icon = generic_civil_support
+		cost = 35
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_crown_stage_one
+			NOT = { has_country_flag = IND_crown_guarantors_done }
 		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_crown_assemble_the_guarantors_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_crown_guarantors_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_crown_subscribe_the_columbia_club = {
+		icon = generic_civil_support
+		cost = 25
+		days_remove = 15
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_crown_stage_one
+			NOT = { has_country_flag = IND_crown_columbia_club_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_crown_subscribe_the_columbia_club_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_crown_columbia_club_done
+			add_to_variable = { var = IND_political_control value = 10 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = neutrality popularity = 0.01 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_crown_circulate_the_harrison_petition = {
+		icon = generic_civil_support
+		cost = 45
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_crown_stage_two
+			NOT = { has_country_flag = IND_crown_harrison_petition_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_crown_circulate_the_harrison_petition_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_crown_harrison_petition_done
+			add_to_variable = { var = IND_political_control value = 20 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = neutrality popularity = 0.03 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_crown_secure_guard_oaths = {
+		icon = generic_prepare_civil_war
+		cost = 60
+		days_remove = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_crown_stage_three
+			NOT = { has_country_flag = IND_crown_guard_oaths_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_crown_secure_guard_oaths_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_crown_guard_oaths_done
+			add_to_variable = { var = IND_political_control value = 25 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			army_experience = 15
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+##################################
+# PELLEY'S SILVER CAMPAIGN
+##################################
+
+IND_silver_campaign = {
+	IND_pelley_photograph_the_county_index = {
+		icon = generic_civil_support
+		cost = 25
+		days_remove = 15
+		fire_only_once = yes
+		visible = { NOT = { has_country_flag = IND_pelley_county_index_done } }
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_pelley_photograph_the_county_index_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_pelley_county_index_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = fascism popularity = 0.02 }
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_pelley_recruit_silver_lodges = {
+		icon = generic_prepare_civil_war
+		cost = 35
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_pelley_stage_one
+			NOT = { has_country_flag = IND_pelley_silver_lodges_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_pelley_recruit_silver_lodges_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_pelley_silver_lodges_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = fascism popularity = 0.02 }
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_pelley_turn_a_machine_clerk = {
+		icon = generic_civil_support
+		cost = 20
+		days_remove = 15
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_pelley_stage_one
+			NOT = { has_country_flag = IND_pelley_machine_clerk_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_pelley_turn_a_machine_clerk_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_pelley_machine_clerk_done
+			add_to_variable = { var = IND_political_control value = 10 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_pelley_distribute_tailored_sermons = {
+		icon = generic_civil_support
+		cost = 45
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_pelley_stage_two
+			NOT = { has_country_flag = IND_pelley_sermons_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_pelley_distribute_tailored_sermons_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_pelley_sermons_done
+			add_to_variable = { var = IND_political_control value = 20 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = fascism popularity = 0.03 }
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_pelley_replace_the_statehouse_watch = {
+		icon = generic_prepare_civil_war
+		cost = 60
+		days_remove = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_pelley_stage_three
+			NOT = { has_country_flag = IND_pelley_statehouse_watch_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_pelley_replace_the_statehouse_watch_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_pelley_statehouse_watch_done
+			add_to_variable = { var = IND_political_control value = 25 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = fascism popularity = 0.02 }
+			add_stability = -0.03
+			army_experience = 5
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+##################################
+# HAPGOOD'S WABASH CAMPAIGN
+##################################
+
+IND_wabash_campaign = {
+	IND_comm_reopen_the_relief_kitchens = {
+		icon = generic_civil_support
+		cost = 25
+		days_remove = 15
+		fire_only_once = yes
+		visible = { NOT = { has_country_flag = IND_comm_relief_kitchens_done } }
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_comm_reopen_the_relief_kitchens_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_comm_relief_kitchens_done
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = communism popularity = 0.02 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_comm_print_the_strike_bulletin = {
+		icon = generic_civil_support
+		cost = 20
+		days_remove = 15
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_communist_stage_one
+			NOT = { has_country_flag = IND_comm_strike_bulletin_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_comm_print_the_strike_bulletin_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_comm_strike_bulletin_done
+			set_country_flag = IND_comm_strike_press_prepared
+			add_to_variable = { var = IND_political_control value = 10 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_popularity = { ideology = communism popularity = 0.02 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_comm_organize_railroad_cells = {
+		icon = generic_prepare_civil_war
+		cost = 35
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_communist_stage_one
+			NOT = { has_country_flag = IND_comm_railroad_cells_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_comm_organize_railroad_cells_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_comm_railroad_cells_done
+			set_country_flag = IND_comm_railroad_cells_prepared
+			add_to_variable = { var = IND_political_control value = 15 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_comm_arm_the_mine_road_caches = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		days_remove = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_communist_stage_two
+			NOT = { has_country_flag = IND_comm_mine_caches_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_comm_arm_the_mine_road_caches_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_comm_mine_caches_done
+			set_country_flag = IND_comm_mine_caches_prepared
+			add_to_variable = { var = IND_political_control value = 20 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 600
+				producer = IND
+			}
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	IND_comm_raise_the_calumet_militia = {
+		icon = generic_prepare_civil_war
+		cost = 60
+		days_remove = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = IND_communist_stage_three
+			NOT = { has_country_flag = IND_comm_calumet_militia_done }
+		}
+		available = { NOT = { has_country_flag = IND_campaign_operation_active } }
+		complete_effect = {
+			set_country_flag = IND_campaign_operation_active
+			custom_effect_tooltip = IND_comm_raise_the_calumet_militia_tt
+		}
+		remove_effect = {
+			clr_country_flag = IND_campaign_operation_active
+			set_country_flag = IND_comm_calumet_militia_done
+			set_country_flag = IND_comm_calumet_militia_prepared
+			add_to_variable = { var = IND_political_control value = 25 }
+			clamp_variable = { var = IND_political_control min = 0 max = 100 }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 400
+				producer = IND
+			}
+			add_popularity = { ideology = communism popularity = 0.03 }
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 1 }
 	}
 }
